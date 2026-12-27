@@ -5,7 +5,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 const port = 3147;
 const origin = `http://127.0.0.1:${port}`;
-const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(port)], {
+const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)], {
   env: { ...process.env, RESEND_API_KEY: "" },
   stdio: ["ignore", "pipe", "pipe"],
 });
@@ -34,8 +34,19 @@ try {
     assert.equal(response.status, 200, `Page ${pathname} must render`);
     const html = await response.text();
     assert.match(html, /Delphia Designs|Portfolio|Services|Contact|About/, `Page ${pathname} must contain real content`);
+    if (pathname === "/portfolio") {
+      assert.match(html, /Perfect Storm Automotive, LLC/, "Approved branding project must be visible");
+      assert.match(html, /DelphiaFit/, "Existing portfolio project must remain visible");
+      assert.match(html, /perfect-storm-automotive-portfolio\.webp/, "Branding image must be referenced");
+      assert.match(html, /tel:\+12166326101/, "Approved business phone link must be present");
+    }
     console.log(`PASS ${pathname} (200)`);
   }
+
+  const logo = await fetch(origin + "/perfect-storm-automotive-portfolio.webp");
+  assert.equal(logo.status, 200, "Branding portfolio image must exist");
+  assert.match(logo.headers.get("content-type"), /image\/webp/, "Branding image must be a WebP");
+  console.log("PASS branding portfolio image");
 
   const readiness = await fetch(origin + "/api");
   assert.equal(readiness.status, 200, "Contact readiness should be accessible without secrets");
