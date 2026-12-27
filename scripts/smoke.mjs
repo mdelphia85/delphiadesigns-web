@@ -37,6 +37,8 @@ try {
     if (pathname === "/portfolio") {
       assert.match(html, /Perfect Storm Automotive, LLC/, "Approved branding project must be visible");
       assert.match(html, /DelphiaFit/, "Existing portfolio project must remain visible");
+      assert.match(html, /delphiafit-current\.webp/, "Current DelphiaFit branding must be referenced");
+      assert.doesNotMatch(html, /delphiafit\.png/, "Outdated DelphiaFit branding must not be referenced");
       assert.match(html, /perfect-storm-automotive-portfolio\.webp/, "Branding image must be referenced");
       assert.match(html, /tel:\+12166326101/, "Approved business phone link must be present");
     }
@@ -47,6 +49,10 @@ try {
   assert.equal(logo.status, 200, "Branding portfolio image must exist");
   assert.match(logo.headers.get("content-type"), /image\/webp/, "Branding image must be a WebP");
   console.log("PASS branding portfolio image");
+  const delphiaFitLogo = await fetch(origin + "/delphiafit-current.webp");
+  assert.equal(delphiaFitLogo.status, 200, "Current DelphiaFit portfolio image must exist");
+  assert.match(delphiaFitLogo.headers.get("content-type"), /image\/webp/, "Current DelphiaFit image must be a WebP");
+  console.log("PASS current DelphiaFit branding");
 
   const readiness = await fetch(origin + "/api");
   assert.equal(readiness.status, 200, "Contact readiness should be accessible without secrets");

@@ -45,15 +45,16 @@ export default function PortfolioPage() {
         </article>
 
         {/* DelphiaFit */}
-        <div className="bg-black/40 rounded-xl p-6">
+        <div id="delphiafit" className="bg-black/40 rounded-xl p-6">
           <h2 className="text-2xl font-semibold mb-4">DelphiaFit</h2>
 
           <Image
-            src="/delphiafit.png"
-            alt="DelphiaFit"
-            width={400}
-            height={400}
-            className="w-full h-auto rounded-lg mb-4"
+            src="/delphiafit-current.webp"
+            alt="DelphiaFit blue-and-chrome Spartan branding"
+            width={1199}
+            height={1312}
+            sizes="(max-width: 640px) 85vw, 560px"
+            className="w-full max-w-[560px] h-auto rounded-lg mb-4 mx-auto"
           />
 
           <p className="text-blue-300 text-lg mb-4">
