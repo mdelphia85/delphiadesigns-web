@@ -40,10 +40,18 @@ try {
       assert.match(html, /delphiafit-current\.webp/, "Current DelphiaFit branding must be referenced");
       assert.doesNotMatch(html, /delphiafit\.png/, "Outdated DelphiaFit branding must not be referenced");
       assert.match(html, /perfect-storm-automotive-portfolio\.webp/, "Branding image must be referenced");
+      assert.match(html, /perfect-storm-automotive-before\.webp/, "Original logo must be referenced");
+      assert.match(html, /Compare both/, "Before-and-after comparison must be visible");
+      assert.match(html, /Request a brand redesign/, "Branding inquiry CTA must be visible");
       assert.match(html, /tel:\+12166326101/, "Approved business phone link must be present");
     }
     console.log(`PASS ${pathname} (200)`);
   }
+
+  const original = await fetch(origin + "/perfect-storm-automotive-before.webp");
+  assert.equal(original.status, 200, "Original branding display image must exist");
+  assert.match(original.headers.get("content-type"), /image\/webp/, "Original display image must be a WebP");
+  console.log("PASS original branding display image");
 
   const logo = await fetch(origin + "/perfect-storm-automotive-portfolio.webp");
   assert.equal(logo.status, 200, "Branding portfolio image must exist");

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import BrandComparison from "../components/BrandComparison";
 
 export default function PortfolioPage() {
   return (
@@ -9,21 +11,15 @@ export default function PortfolioPage() {
       <div className="w-full max-w-5xl">
 
         {/* Perfect Storm Automotive — approved logo modernization */}
-        <article id="perfect-storm-automotive" className="bg-black/40 rounded-xl p-6 mb-8 border border-white/10">
+        <article id="perfect-storm-automotive" className="scroll-mt-24 bg-black/40 rounded-xl p-6 mb-8 border border-white/10">
           <p className="text-blue-300 text-sm font-semibold mb-2">Brand Identity &amp; Logo Modernization</p>
           <h2 className="text-2xl font-semibold mb-6">Perfect Storm Automotive, LLC</h2>
 
-          <div className="grid gap-6 md:grid-cols-2 md:items-center">
-            <Image
-              src="/perfect-storm-automotive-portfolio.webp"
-              alt="Watermarked Perfect Storm Automotive logo with a winged chrome spark plug, crossed tools, a gold halo and candy-red paint rain."
-              width={850}
-              height={850}
-              sizes="(max-width: 767px) 85vw, 440px"
-              className="w-full h-auto rounded-lg"
-            />
+          <BrandComparison />
 
+          <div className="mt-7 grid gap-6 md:grid-cols-[1.5fr_1fr]">
             <div>
+              <h3 className="mb-3 text-lg font-semibold text-white">A familiar identity, reimagined</h3>
               <p className="text-gray-300 leading-relaxed mb-4">
                 We modernized the existing Perfect Storm Automotive identity while preserving its signature
                 winged spark plug, halo and crossed automotive tools. Bold chrome lettering, a black
@@ -40,6 +36,15 @@ export default function PortfolioPage() {
                   216-632-6101
                 </a>.
               </p>
+            </div>
+            <div className="self-start rounded-xl border border-blue-300/20 bg-slate-950/60 p-5">
+              <h3 className="mb-2 text-lg font-semibold text-white">Give your brand a new look</h3>
+              <p className="mb-4 text-sm leading-relaxed text-slate-300">
+                Modernize your logo or refresh your brand identity while preserving the details that make your business recognizable.
+              </p>
+              <Link href="/contact" className="primary-cta">
+                Request a brand redesign
+              </Link>
             </div>
           </div>
         </article>
