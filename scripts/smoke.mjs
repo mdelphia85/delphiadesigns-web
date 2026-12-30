@@ -48,6 +48,28 @@ try {
     console.log(`PASS ${pathname} (200)`);
   }
 
+  const homeHtml = await (await fetch(origin)).text();
+  assert.match(homeHtml, /<meta name="google-site-verification" content="xCtVn9LvvbVyYjF8tAcTpgXo6JfsGaT40t2P7tnFTPY"/);
+  assert.match(homeHtml, /<title>Delphia Designs Co\./);
+  assert.match(homeHtml, /<script type="application\/ld\+json">/);
+  for (const pathname of ["/", "/about", "/services", "/portfolio", "/contact"]) {
+    const html = await (await fetch(origin + pathname)).text();
+    const canonical = pathname === "/" ? /<link rel="canonical" href="https:\/\/delphiadesignsco\.com\/?"/ : new RegExp('<link rel="canonical" href="https://delphiadesignsco\\.com' + pathname + '"');
+    assert.match(html, canonical, `Page ${pathname} must be self-canonical`);
+    assert.match(html, /<title>[^<]*Delphia Designs Co\./);
+  }
+  const sitemapResponse = await fetch(origin + "/sitemap.xml");
+  assert.equal(sitemapResponse.status, 200);
+  const sitemap = await sitemapResponse.text();
+  for (const path of ["/", "/about", "/services", "/portfolio", "/contact"]) {
+    assert.ok(sitemap.includes(`<loc>https://delphiadesignsco.com${path}</loc>`), `Sitemap includes ${path}`);
+  }
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
+  const robotsResponse = await fetch(origin + "/robots.txt");
+  assert.equal(robotsResponse.status, 200);
+  assert.match(await robotsResponse.text(), /Sitemap: https:\/\/delphiadesignsco\.com\/sitemap\.xml/);
+  console.log("PASS SEO metadata, ownership verification, canonical links, sitemap and robots.txt");
+
   const original = await fetch(origin + "/perfect-storm-automotive-before.webp");
   assert.equal(original.status, 200, "Original branding display image must exist");
   assert.match(original.headers.get("content-type"), /image\/webp/, "Original display image must be a WebP");

@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "About",
+  description: "Meet Delphia Designs Co., a software and design studio building practical digital solutions for businesses.",
+  alternates: { canonical: "/about" },
+};
+
 export default function AboutPage() {
   return (
     <section className="min-h-screen px-6 pt-20 flex flex-col items-center">

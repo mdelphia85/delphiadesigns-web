@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BrandComparison from "../components/BrandComparison";
+
+export const metadata: Metadata = {
+  title: "Portfolio & Brand Redesign",
+  description: "Explore Delphia Designs Co. projects, including the Perfect Storm Automotive logo before-and-after redesign and DelphiaFit.",
+  alternates: { canonical: "/portfolio" },
+};
 
 export default function PortfolioPage() {
   return (

@@ -1,11 +1,28 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Delphia Designs Co.",
+  url: "https://delphiadesignsco.com/",
+  telephone: "+1-440-308-0123",
+  description:
+    "Website design, brand design, software development, AI integrations and business automation.",
+  sameAs: ["https://www.facebook.com/DelphiaDesigns"],
+};
 
 const services = [
   "Automation engineering and process design",
   "Backend systems, APIs, and infrastructure",
   "Custom software and internal tools",
-  "Website design and front-end development",
+  "Website design, development and redesign",
+  "Logo design, brand identity and rebranding",
   "Workflow automation and business systems",
   "Product thinking for founders and growing teams",
 ];
@@ -46,9 +63,10 @@ const process = [
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
       <section className="hero-shell">
         <div className="hero-copy" aria-label="Delphia Designs hero statement">
-          <span className="hero-welcome">Delphia Designs</span>
+          <span className="hero-welcome">Delphia Designs Co.</span>
         </div>
 
         <div className="logo-wrap">
@@ -73,8 +91,9 @@ export default function HomePage() {
           <p className="eyebrow">Automation engineering • backend systems • practical design</p>
           <h2>Systems, automation, and digital tools built for how real work actually happens.</h2>
           <p className="lead-copy">
-            Delphia Designs helps founders, teams, and growing businesses solve operational friction with practical
-            automation, backend systems, custom software, and digital experiences built around real-world needs.
+            Delphia Designs Co. helps founders, teams, and growing businesses with website design and redesign,
+            logo and brand identity design, rebranding, custom software, backend systems, AI integrations,
+            and practical business automation.
           </p>
 
           <div className="lead-actions">

@@ -29,8 +29,8 @@ from process design to implementation and support.`,
     },
     {
       key: "websites",
-      title: "Website Development",
-      text: `Modern, responsive websites designed for performance, clarity, and scalability.
+      title: "Website Design & Redesign",
+      text: `Custom website design, development, and modernization for businesses that need a fresh or updated website.
 No bloated templates — just clean, efficient builds that load fast and work everywhere.`,
       color: "bg-purple-900/40 text-purple-300 border-purple-500/40",
     },
@@ -43,8 +43,8 @@ We focus on speed, usability, and seamless experiences across both iOS and Andro
     },
     {
       key: "brand",
-      title: "Brand Identity & Design",
-      text: `Logos, visual identity systems, and user interfaces that strengthen your brand.
+      title: "Logo Design, Branding & Rebranding",
+      text: `Logo design, visual identity, brand design, and redesign that strengthen your brand.
 Clean, modern, intentional — no generic templates or recycled assets.`,
       color: "bg-red-900/40 text-red-300 border-red-500/40",
     },
